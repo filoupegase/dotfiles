@@ -76,3 +76,10 @@
 
 # Edit this line to point to your alternative configuration file
 path = ~/.gitconfig-gitlab
+
+[includeIf "hasconfig:remote.*.url:git@github.com:filoupegase/**"]
+	path = ~/.gnupg/github-personal/gitconfig
+[includeIf "hasconfig:remote.*.url:https://github.com/filoupegase/**"]
+	path = ~/.gnupg/github-personal/gitconfig
+[includeIf "hasconfig:remote.*.url:ssh://git@github.com/filoupegase/**"]
+	path = ~/.gnupg/github-personal/gitconfig
