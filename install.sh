@@ -18,7 +18,7 @@ fi
 
 # clone this repo if this script is all by itself and/or we're not in the expected location
 if [[ "$INSTALLER_PATH" != "$DOTFILES" ]] && [[ ! -d "$DOTFILES" ]]; then
-  git clone https://github.com/filoupegase/dotfiles_locked.git "$DOTFILES"
+  git clone https://github.com/filoupegase/dotfiles.git "$DOTFILES"
 
   echo "Successfully cloned the full repo to '$DOTFILES'"
   echo "Run install.sh from that directory to continue. Exiting now..."
@@ -39,6 +39,11 @@ ln -sf "$DOTFILES/ssh/.ssh/config" ~/.ssh/config
 ln -sf "$DOTFILES/git/.gitconfig" ~/.gitconfig
 ln -sf "$DOTFILES/git/.gitignore_global" ~/.gitignore
 ln -sf "$DOTFILES/starship/config.toml" ~/.config/starship.toml
+
+# Keep any existing Vim configuration, including a symlink.
+if [[ ! -e ~/.vimrc && ! -L ~/.vimrc ]]; then
+  ln -s "$DOTFILES/vim/.vimrc" ~/.vimrc
+fi
 
 # this file will be sourced by .zshrc for more sensitive variables/settings
 touch ~/.zshrc.local

@@ -76,3 +76,13 @@ alias ripmenu="killall SystemUIServer NotificationCenter"
 
 # open current directory in Finder
 alias finder="open -a Finder ."
+
+# Inspect the current Wi-Fi DNS configuration.
+alias dns-check="networksetup -getdnsservers Wi-Fi"
+
+# Use the installed Simulator regardless of the Xcode application name.
+alias ios_sim="open -a Simulator"
+
+if ! command -v tailscale >/dev/null && [[ -x /Applications/Tailscale.app/Contents/MacOS/Tailscale ]]; then
+  alias tailscale="/Applications/Tailscale.app/Contents/MacOS/Tailscale"
+fi
